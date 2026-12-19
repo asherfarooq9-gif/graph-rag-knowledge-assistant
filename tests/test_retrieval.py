@@ -63,3 +63,16 @@ def test_retrieval_rejects_invalid_cutoffs(top_k):
 
     with pytest.raises(ValueError, match="top_k"):
         retriever.search("Orion API", top_k=top_k)
+
+
+def test_graph_limits_dense_cooccurrence_chunks():
+    from graph_rag.retrieval import MAX_ENTITIES_PER_CHUNK
+
+    terms = [f"term{i}" for i in range(MAX_ENTITIES_PER_CHUNK + 1)]
+    corpus = Corpus(
+        documents=(Document("dense", "Dense document", " ".join(terms)),),
+        aliases={(term,): term for term in terms},
+    )
+
+    with pytest.raises(ValueError, match="entity limit per chunk"):
+        Retriever(corpus)

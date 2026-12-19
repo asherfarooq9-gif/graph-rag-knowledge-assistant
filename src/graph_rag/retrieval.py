@@ -17,6 +17,8 @@ MODES: tuple[Mode, ...] = ("vector", "graph", "hybrid")
 MAX_QUERY_LENGTH = 1_000
 RRF_K = 20
 MAX_NEIGHBORS = 12
+MAX_ENTITIES_PER_CHUNK = 40
+MAX_QUERY_ENTITIES = 24
 
 
 @dataclass(frozen=True)
@@ -68,6 +70,10 @@ class EntityGraph:
         self._mentions: dict[str, list[str]] = defaultdict(list)
         for chunk in chunks:
             entities = sorted(self._extract(chunk.text))
+            if len(entities) > MAX_ENTITIES_PER_CHUNK:
+                raise ValueError(
+                    f"{chunk.id} exceeds the {MAX_ENTITIES_PER_CHUNK}-entity limit per chunk"
+                )
             for entity in entities:
                 self._graph.add_node(entity)
                 self._mentions[entity].append(chunk.id)
@@ -88,7 +94,10 @@ class EntityGraph:
     ) -> tuple[dict[str, float], dict[str, tuple[tuple[str, ...], ...]]]:
         scores: dict[str, float] = defaultdict(float)
         paths: dict[str, set[tuple[str, ...]]] = defaultdict(set)
-        for seed in self._extract(question):
+        seeds = self._extract(question)
+        if len(seeds) > MAX_QUERY_ENTITIES:
+            raise ValueError(f"question exceeds the {MAX_QUERY_ENTITIES}-entity graph lookup limit")
+        for seed in seeds:
             if seed not in self._graph:
                 continue
             for source in self._mentions[seed]:

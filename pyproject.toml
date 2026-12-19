@@ -8,13 +8,13 @@ version = "0.1.0"
 description = "Citation-first knowledge retrieval with an entity graph and a sparse vector index"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = ["networkx>=3.4,<4"]
+dependencies = ["anyio>=4.8,<5", "networkx>=3.4,<4", "starlette>=0.49,<2", "uvicorn>=0.35,<1"]
 
 [project.scripts]
 graph-rag = "graph_rag.cli:main"
 
 [dependency-groups]
-dev = ["pytest>=8.3,<10", "ruff>=0.11,<1", "bandit>=1.8,<2", "pip-audit>=2.9,<3"]
+dev = ["pytest>=8.3,<10", "ruff>=0.11,<1", "bandit>=1.8,<2", "pip-audit>=2.9,<3", "httpx2>=2.0,<3"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/graph_rag"]

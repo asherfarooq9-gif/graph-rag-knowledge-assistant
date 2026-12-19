@@ -11,8 +11,8 @@ Command `uv sync --locked`.
 Exit status `0`.
 
 ```text
-Resolved 40 packages in 1ms
-Checked 38 packages in 0.87ms
+Resolved 49 packages in 6ms
+Checked 46 packages in 0.76ms
 ```
 
 ## Tests
@@ -22,8 +22,8 @@ Command `uv run --locked pytest -q`.
 Exit status `0`.
 
 ```text
-.................                                                        [100%]
-17 passed in 0.22s
+.............................                                            [100%]
+29 passed in 0.40s
 ```
 
 ## Lint
@@ -43,7 +43,7 @@ Command `uv run --locked ruff format --check .`.
 Exit status `0`.
 
 ```text
-12 files already formatted
+14 files already formatted
 ```
 
 ## Static security scan
@@ -58,13 +58,13 @@ Exit status `0`.
 [main]	INFO	cli include tests: None
 [main]	INFO	cli exclude tests: None
 [main]	INFO	running on Python 3.12.14
-Run started:2026-12-19 09:22:14.682153+00:00
+Run started:2026-12-19 19:42:20.308345+00:00
 
 Test results:
 	No issues identified.
 
 Code scanned:
-	Total lines of code: 510
+	Total lines of code: 606
 	Total lines skipped (#nosec): 0
 	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
 
@@ -90,4 +90,12 @@ Exit status `0`.
 
 ```text
 No known vulnerabilities found
+```
+
+## Live API smoke test
+
+Started Uvicorn on loopback and made HTTP requests to the running process.
+
+```text
+Live Uvicorn smoke passed: readiness 200, anonymous 401, authorized cited answer 200.
 ```

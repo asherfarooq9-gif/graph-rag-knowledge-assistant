@@ -96,6 +96,10 @@ def terms(text: str) -> list[str]:
 def _string(value: Any, name: str, length: int) -> str:
     if not isinstance(value, str) or not value.strip() or len(value) > length:
         raise ValueError(f"{name} must contain 1–{length} characters")
+    try:
+        value.encode("utf-8")
+    except UnicodeEncodeError as error:
+        raise ValueError(f"{name} contains an invalid Unicode character") from error
     return value.strip()
 
 
