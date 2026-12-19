@@ -1,0 +1,54 @@
+{
+  "entities": {
+    "Orion API": ["Orion"],
+    "Atlas DB": ["Atlas Database"],
+    "Platform Reliability": ["SRE"],
+    "Helix Queue": ["Helix"],
+    "Northstar Console": ["Northstar"],
+    "Data Operations": ["Data Ops"],
+    "Blue Pager": ["pager rotation blue"],
+    "Cedar Store": ["Cedar Warehouse"]
+  },
+  "documents": [
+    {
+      "id": "orion-ownership",
+      "title": "Orion API ownership",
+      "text": "Platform Reliability owns the Orion API. The Orion API serves account metadata and uses the Atlas DB for durable records."
+    },
+    {
+      "id": "paging",
+      "title": "Platform Reliability on-call handbook",
+      "text": "To page Platform Reliability, use Blue Pager and include the affected region, severity, and incident link. The primary acknowledges within ten minutes."
+    },
+    {
+      "id": "atlas-recovery",
+      "title": "Atlas database restoration",
+      "text": "Atlas DB restore begins by verifying the latest backup manifest. Point-in-time recovery uses transaction logs until the incident timestamp."
+    },
+    {
+      "id": "helix-operations",
+      "title": "Helix queue throttling",
+      "text": "Helix Queue pauses ingestion when backlog exceeds 5,000 messages. Reduce producer concurrency before asking Data Operations to drain the backlog."
+    },
+    {
+      "id": "northstar-dashboard",
+      "title": "Northstar incident dashboard",
+      "text": "The Northstar Console shows Orion API latency and Helix Queue throughput by region. Use the burn-rate panel to assess error-budget consumption."
+    },
+    {
+      "id": "cedar-export",
+      "title": "Cedar warehouse exports",
+      "text": "Data Operations owns Cedar Store. Daily CSV exports finish at 03:00 UTC and are retained for fourteen days."
+    },
+    {
+      "id": "backup-policy",
+      "title": "Backup retention policy",
+      "text": "Atlas DB retains daily snapshots for thirty days. Cedar Store retains weekly snapshots for ninety days."
+    },
+    {
+      "id": "incident-template",
+      "title": "Incident communications template",
+      "text": "For customer communications, include current impact, mitigation status, and the next update time. Share updates every thirty minutes during a major incident."
+    }
+  ]
+}

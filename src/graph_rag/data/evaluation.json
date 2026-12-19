@@ -1,0 +1,9 @@
+[
+  {"question": "Which team owns Orion API and how should I page them?", "relevant_chunk_ids": ["orion-ownership:1", "paging:1"]},
+  {"question": "Orion API recovery", "relevant_chunk_ids": ["atlas-recovery:1"]},
+  {"question": "What is the Helix backlog threshold?", "relevant_chunk_ids": ["helix-operations:1"]},
+  {"question": "Who owns the Cedar Warehouse?", "relevant_chunk_ids": ["cedar-export:1"]},
+  {"question": "Where do I inspect latency by region in Northstar?", "relevant_chunk_ids": ["northstar-dashboard:1"]},
+  {"question": "How long are snapshots retained in Atlas Database?", "relevant_chunk_ids": ["backup-policy:1"]},
+  {"question": "What belongs in customer communications during an incident?", "relevant_chunk_ids": ["incident-template:1"]}
+]

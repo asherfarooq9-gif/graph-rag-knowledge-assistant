@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "graph-rag-knowledge-assistant"
+version = "0.1.0"
+description = "Citation-first knowledge retrieval with an entity graph and a sparse vector index"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["networkx>=3.4,<4"]
+
+[project.scripts]
+graph-rag = "graph_rag.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.3,<10", "ruff>=0.11,<1", "bandit>=1.8,<2", "pip-audit>=2.9,<3"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/graph_rag"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
